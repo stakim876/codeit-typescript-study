@@ -102,3 +102,26 @@ const post: Post = {
     console.log(savedLine(savedCup));
     console.log(savedLine(savedWalk));
   
+
+    // 저장해 둔 게시물 목록 - 둘째는 좋아요 수가 문자열로 저장됐다
+    const savedList: unknown = JSON.parse(
+      '[{"id":4,"caption":"새로 산 컵","likeCount":52,"tags":["컵"]},{"id":6,"caption":"비 오는 날","likeCount":"3","tags":[]}]',
+    );
+
+    // 목록에서 타입 가드를 통과한 것만 고른다 - 무엇을 고를지는 guard 가 정한다
+    function listOf<T>(value: unknown, guard: (item: unknown) => item is T) : T[] {
+      if (!Array.isArray(value)) return [];
+      const items: unknown[] = value;
+      return items.filter(guard);
+    }
+
+    const savedPosts = listOf(savedList, isPost);
+    console.log(savedPosts.map((post) => `${post.caption} . 좋아요 ${post.likeCount + 1}개`).join('\n'));
+
+    // 무엇이든 T 라고 믿는 가드 - 확인하는 것이 없다
+    function isOf<T>(value: unknown): value is T {
+      return typeof value === 'object' && value !== null;
+    }
+
+    const loose = listOf(savedList, isOf<Post>);
+    console.log(loose.map((post) => `${post.caption} . 좋아요 ${post.likeCount + 1}개`).join('\n'));
