@@ -1,9 +1,9 @@
 // ~/ts-lab/src/feed.ts
 type Post = { id: number; caption: string; likeCount: number };
-type withAuthor = { author: { username: string } };
+type WithAuthor = { author: { username: string } };
 
 // 피드에 보여 줄 게시물 - 게시물이면서 작성자도 있다.
-type FeedPost = Post & withAuthor;
+type FeedPost = Post & WithAuthor;
 
 const item: FeedPost = {
   id: 3,
@@ -21,4 +21,16 @@ console.log(
 // }
 
 type Impossible = string & number;
-const value: Impossible = 1;
+// const value: Impossible = 1;
+
+
+// 피드에 보여 줄 글 - 게시물이면 글을, 작성자만 있는 값이면 누구의 게시물인지를
+function captionOf(post: Post | WithAuthor) {
+  if ('caption' in post) {
+    return post.caption;
+  }
+  return `@${post.author.username}의 게시물`;
+}
+
+console.log(captionOf(item));
+console.log(captionOf({ author: { username: 'hana' } }));
