@@ -21,7 +21,7 @@ function bioLine(bio: string | null) {
 
 console.log(bioLine('노을 사진을 모아요'));
 console.log(bioLine(null));
-// console.log(bioLine(undefind));
+// console.log(bioLine(undefined));
 
 // 소개 글의 글자 수 - 소개 글이 없으면 0
 function bioLength(bio: string | null) {

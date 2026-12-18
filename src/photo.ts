@@ -14,5 +14,5 @@ console.log(photo[1] / photo[0]);
 
 // console.log(photo[2]);
 
-// const sizes: number[] = [1000, 1350];
+// const sizes: number[] = [1080, 1350];
 // console.log(sizes[1] / sizes[0]);

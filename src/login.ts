@@ -13,4 +13,4 @@ function loginWhere(loginId: string) {
 console.log(loginWhere('sujin@example.com'));
 console.log(loginWhere('010-1234-5678'));
 console.log(loginWhere('jaehoon'));
-// console.log(loginWhere(01012345678));
+// console.log(loginWhere(1012345678));

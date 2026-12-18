@@ -1,5 +1,10 @@
 // ~/ts-lab/src/post.ts
-type Post = { id: number; caption: string; likeCount: number; tags: string[] };
+interface Post {
+  id: number;
+  caption: string;
+  likeCount: number;
+  tags: string[];
+}
 
 const tags: string[] = ['한강', '노을'];
 tags.push('산책');
@@ -64,3 +69,36 @@ const post: Post = {
 
   const loaded = data as Post;
   console.log(loaded.likeCount +1);
+
+  // 저장해 둔 게시물 둘 - 둘째는 글과 태그가 빠진 채 저장됐다
+  const savedCup: unknown = JSON.parse(
+    '{"id":4,"caption":" 새로 산 컵 ","likeCount":52,"tags":["컵"]}',
+    );
+    const savedWalk: unknown = JSON.parse('{"id":5,"likeCount":7}');
+
+    // 저장해 둔 값이 게시물인지 확인한다
+    function isPost(value: unknown): value is Post {
+      return (
+        typeof value === 'object' &&
+        value !== null &&
+        'id' in value &&
+        typeof value.id === 'number' &&
+        'likeCount' in value &&
+        typeof value.likeCount === 'number' &&
+        'caption' in value &&
+        typeof value.caption === 'string' &&
+        'tags' in value &&
+        Array.isArray(value.tags) &&
+        value.tags.every((tag) => typeof tag === 'string')
+      );
+    } 
+
+    // 저장해 둔 게시물 한 줄 - 게시물이 아니면 안내 문구
+    function savedLine(value: unknown): string {
+      if (!isPost(value)) return '저장한 게시물이 없어요';
+      return `${value.id}번 게시물 . ${value.caption.trim()} . 좋아요 ${value.likeCount}개`;  
+    }
+
+    console.log(savedLine(savedCup));
+    console.log(savedLine(savedWalk));
+  
