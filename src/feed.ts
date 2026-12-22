@@ -40,13 +40,14 @@ function captionOf(post: Post | WithAuthor) {
 console.log(captionOf(item));
 console.log(captionOf({ author: { username: 'hana' } }));
 
+// p4-07: number 인 likeCount 를 빼야 '숨김'으로 다시 선언할 수 있다
 // 좋아요 수를 숨긴 게시물 - 숫자 대신 '숨김'
-// interface HiddenPost extends Post {
-//   likeCount: '숨김';
-// }
+interface HiddenPost extends Omit<Post, 'likeCount'> {
+  likeCount: '숨김';
+}
 
-// const secret: HiddenPost = {
-//   id: 6,
-//   caption: '나만 아는 노을 맛집',
-//   likeCount: '숨김', 
-// };
+const secret: HiddenPost = {
+  id: 6,
+  caption: '나만 아는 노을 맛집',
+  likeCount: '숨김',
+};
